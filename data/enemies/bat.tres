@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+display_name = "Crypt Bat"
+max_health = 6.0
+move_speed = 165.0
+radius = 9.0
+contact_dps = 8.0
+xp = 1
+color = Color(0.55, 0.25, 0.3, 1)
+shape = 1.0
