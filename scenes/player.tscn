@@ -1,0 +1,35 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_p"]
+[ext_resource type="Script" path="res://scripts/player/components/health_component.gd" id="2_h"]
+[ext_resource type="Script" path="res://scripts/player/components/movement_component.gd" id="3_m"]
+[ext_resource type="Script" path="res://scripts/attack/attack_pipeline.gd" id="4_a"]
+[ext_resource type="Script" path="res://scripts/player/components/inventory_component.gd" id="5_i"]
+[ext_resource type="Script" path="res://scripts/player/components/experience_component.gd" id="6_e"]
+[ext_resource type="Script" path="res://scripts/player/player_visual.gd" id="7_v"]
+
+[node name="Player" type="Node2D"]
+z_index = 2
+script = ExtResource("1_p")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_h")
+
+[node name="Movement" type="Node" parent="."]
+script = ExtResource("3_m")
+
+[node name="AttackPipeline" type="Node" parent="."]
+script = ExtResource("4_a")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("5_i")
+
+[node name="Experience" type="Node" parent="."]
+script = ExtResource("6_e")
+
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("7_v")
+
+[node name="Camera" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
