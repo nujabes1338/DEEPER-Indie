@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WaveProfile" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/wave_profile.gd" id="1_s"]
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="2_g"]
+[ext_resource type="Resource" path="res://data/enemies/bat.tres" id="3_b"]
+[ext_resource type="Resource" path="res://data/enemies/brute.tres" id="4_r"]
+[ext_resource type="Resource" path="res://data/items/split.tres" id="5_i"]
+[ext_resource type="Resource" path="res://data/items/homing.tres" id="6_i"]
+[ext_resource type="Resource" path="res://data/items/chain.tres" id="7_i"]
+[ext_resource type="Resource" path="res://data/items/venom.tres" id="8_i"]
+[ext_resource type="Script" path="res://scripts/resources/enemy_data.gd" id="9_e"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="10_d"]
+
+[resource]
+script = ExtResource("1_s")
+duration = 40.0
+rate_start = 2.0
+rate_end = 7.5
+max_alive = 350
+seal_delay = 2.5
+enemies = Array[ExtResource("9_e")]([ExtResource("2_g"), ExtResource("3_b"), ExtResource("4_r")])
+weights = PackedFloat32Array(1, 0.5, 0.15)
+unlock_times = PackedFloat32Array(0, 6, 15)
+burst_enemy = ExtResource("3_b")
+burst_interval = 14.0
+burst_size = 14
+item_times = PackedFloat32Array(20)
+item_pool = Array[ExtResource("10_d")]([ExtResource("5_i"), ExtResource("6_i"), ExtResource("7_i"), ExtResource("8_i")])

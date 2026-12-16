@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="RoomData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/room_data.gd" id="1_s"]
+
+[resource]
+script = ExtResource("1_s")
+size = Vector2(1200, 900)
+floor_color = Color(0.1, 0.085, 0.06, 1)
+mortar_color = Color(0.04, 0.03, 0.015, 1)
+wall_edge_color = Color(0.4, 0.32, 0.18, 1)
+open_color = Color(0.95, 0.78, 0.35, 1)
