@@ -78,6 +78,15 @@ func total_xp_on_floor() -> int:
 	return n
 
 
+## Give the player every shard still on the floor (leaving a room).
+func collect_all() -> void:
+	if player != null:
+		var xp := total_xp_on_floor()
+		if xp > 0:
+			player.experience.add_xp(xp)
+	clear_all()
+
+
 func clear_all() -> void:
 	count = 0
 	vacuum = false

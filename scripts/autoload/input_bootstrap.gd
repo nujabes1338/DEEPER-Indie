@@ -15,7 +15,7 @@ func _enter_tree() -> void:
 	_add_action("draft_2", [KEY_2, KEY_KP_2], [JOY_BUTTON_Y], [])
 	_add_action("draft_3", [KEY_3, KEY_KP_3], [JOY_BUTTON_B], [])
 	_add_action("restart", [KEY_R], [JOY_BUTTON_START], [])
-	# Debug-only actions (M1 test helpers).
+	# Debug-only actions (test helpers).
 	_add_action("debug_item_split", [KEY_F1], [], [])
 	_add_action("debug_item_homing", [KEY_F2], [], [])
 	_add_action("debug_item_chain", [KEY_F3], [], [])
@@ -24,6 +24,8 @@ func _enter_tree() -> void:
 	_add_action("debug_toggle_god", [KEY_F6], [], [])
 	_add_action("debug_end_wave", [KEY_F7], [], [])
 	_add_action("debug_stress", [KEY_F8], [], [])
+	_add_action("debug_clear_room", [KEY_F9], [], [])
+	_add_action("debug_warp_boss", [KEY_F10], [], [])
 
 
 func _add_action(action: StringName, keys: Array, buttons: Array, axes: Array) -> void:

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="BossData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/boss_data.gd" id="1_s"]
+[ext_resource type="Resource" path="res://data/enemies/warden.tres" id="2_b"]
+[ext_resource type="Resource" path="res://data/enemies/ghoul.tres" id="3_g"]
+
+[resource]
+script = ExtResource("1_s")
+display_name = "The Ossuary Warden"
+subtitle = "Keeper of the first floor"
+body = ExtResource("2_b")
+max_health = 5500.0
+chase_speed = 70.0
+charge_interval = 4.5
+telegraph_time = 0.8
+charge_speed = 820.0
+charge_time = 0.55
+charge_damage = 22.0
+recover_time = 0.6
+ring_interval = 2.6
+ring_count = 18
+bolt_speed = 260.0
+bolt_damage = 9.0
+bolt_radius = 9.0
+bolt_color = Color(1, 0.32, 0.2, 1)
+summon_enemy = ExtResource("3_g")
+summon_interval = 9.0
+summon_count = 10
+enrage_at = 0.5
+enrage_interval_mult = 0.65
+enrage_extra_rings = 1

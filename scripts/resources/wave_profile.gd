@@ -27,7 +27,5 @@ extends Resource
 @export var item_times: PackedFloat32Array = PackedFloat32Array([15.0, 38.0, 60.0])
 @export var item_pool: Array[ItemData] = []
 
-@export_group("Looping")
-## Each extra room (walking through a door in M1) multiplies enemy HP and
-## spawn rate by this.
-@export var depth_scale: float = 1.25
+
+

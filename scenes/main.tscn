@@ -1,8 +1,7 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=38 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/core/room.gd" id="2_room"]
-[ext_resource type="Resource" path="res://data/rooms/crypt_room.tres" id="3_rd"]
 [ext_resource type="Shader" path="res://assets/shaders/crypt_floor.gdshader" id="4_fs"]
 [ext_resource type="Script" path="res://scripts/enemies/enemy_swarm.gd" id="5_sw"]
 [ext_resource type="Script" path="res://scripts/pickups/gem_pool.gd" id="6_gp"]
@@ -31,6 +30,12 @@
 [ext_resource type="Resource" path="res://data/items/chain.tres" id="29_i"]
 [ext_resource type="Resource" path="res://data/items/venom.tres" id="30_i"]
 
+[ext_resource type="Script" path="res://scripts/enemies/hostile_bolt_pool.gd" id="31_hb"]
+[ext_resource type="Script" path="res://scripts/boss/boss_controller.gd" id="32_bc"]
+[ext_resource type="Script" path="res://scripts/floor/floor_director.gd" id="33_fd"]
+[ext_resource type="Script" path="res://scripts/ui/end_screen.gd" id="34_es"]
+[ext_resource type="Script" path="res://scripts/ui/screen_fade.gd" id="35_sf"]
+
 [sub_resource type="ShaderMaterial" id="FloorMat"]
 shader = ExtResource("4_fs")
 
@@ -42,7 +47,6 @@ script = ExtResource("1_main")
 
 [node name="Room" type="Node2D" parent="."]
 script = ExtResource("2_room")
-data = ExtResource("3_rd")
 
 [node name="Floor" type="ColorRect" parent="Room"]
 z_index = -10
@@ -62,6 +66,14 @@ script = ExtResource("6_gp")
 z_index = 3
 script = ExtResource("7_pp")
 
+[node name="HostileBolts" type="Node2D" parent="."]
+z_index = 3
+script = ExtResource("31_hb")
+
+[node name="Boss" type="Node2D" parent="."]
+z_index = 2
+script = ExtResource("32_bc")
+
 [node name="Effects" type="Node2D" parent="."]
 z_index = 4
 script = ExtResource("8_fx")
@@ -73,6 +85,9 @@ script = ExtResource("10_sd")
 
 [node name="ItemDirector" type="Node" parent="."]
 script = ExtResource("11_id")
+
+[node name="FloorDirector" type="Node" parent="."]
+script = ExtResource("33_fd")
 
 [node name="Darkness" type="CanvasLayer" parent="."]
 
@@ -93,6 +108,12 @@ script = ExtResource("12_hud")
 [node name="DraftPanel" type="CanvasLayer" parent="."]
 script = ExtResource("13_dp")
 pool = Array[ExtResource("17_ud")]([ExtResource("18_u"), ExtResource("19_u"), ExtResource("20_u"), ExtResource("21_u"), ExtResource("22_u"), ExtResource("23_u"), ExtResource("24_u"), ExtResource("25_u")])
+
+[node name="EndScreen" type="CanvasLayer" parent="."]
+script = ExtResource("34_es")
+
+[node name="Fade" type="CanvasLayer" parent="."]
+script = ExtResource("35_sf")
 
 [node name="DebugTools" type="Node" parent="."]
 script = ExtResource("14_db")

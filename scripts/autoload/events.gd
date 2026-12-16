@@ -10,9 +10,23 @@ signal room_sealed(depth: int)
 ## Horde timer ran out: no more spawns, kill what is left.
 signal wave_ended
 ## Every enemy is dead after the wave: doors open.
-signal room_cleared(depth: int)
-## Player walked through an open door.
+signal room_cleared(room_id: int)
+## Player walked through an open door (side = Room.Side they left by).
 signal door_entered(side: int)
+
+# --- Floor --------------------------------------------------------------
+## Arrived in a map cell. kind is FloorRoom.Kind as int.
+signal room_entered(room_id: int, kind: int, first_visit: bool)
+## The floor's boss is dead and its room is open: the floor is won.
+signal floor_completed
+
+# --- Boss ---------------------------------------------------------------
+signal boss_spawned(boss_name: String, subtitle: String)
+signal boss_health_changed(current: float, maximum: float)
+signal boss_enraged
+## A charge ended (hit a wall or ran out): for screen shake / dust.
+signal boss_slammed(position: Vector2)
+signal boss_defeated(position: Vector2)
 
 # --- Player -------------------------------------------------------------
 signal player_hit(amount: float)

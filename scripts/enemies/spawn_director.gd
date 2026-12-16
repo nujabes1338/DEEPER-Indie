@@ -9,8 +9,9 @@ var active: bool = false
 var profile: WaveProfile
 var swarm: EnemySwarm
 var room: Room
-## 1 for the first room, +1 for each door walked through.
-var depth: int = 1
+## Set per room by the floor: deeper into the floor = tougher and denser.
+var hp_scale: float = 1.0
+var rate_scale: float = 1.0
 var wave_time: float = 0.0
 
 var _accum: float = 0.0
@@ -27,12 +28,13 @@ func setup(p: WaveProfile, s: EnemySwarm, r: Room) -> void:
 	room = r
 
 
-func start(p_depth: int) -> void:
-	depth = p_depth
+func start(p_hp_scale: float = 1.0, p_rate_scale: float = 1.0) -> void:
+	hp_scale = p_hp_scale
+	rate_scale = p_rate_scale
 	wave_time = 0.0
 	_accum = 0.0
 	_burst_timer = profile.burst_interval * 0.5
-	swarm.health_scale = pow(profile.depth_scale, depth - 1)
+	swarm.health_scale = hp_scale
 	active = true
 
 
@@ -42,7 +44,7 @@ func stop() -> void:
 
 func current_rate() -> float:
 	var t := clampf(wave_time / maxf(profile.duration, 0.01), 0.0, 1.0)
-	return lerpf(profile.rate_start, profile.rate_end, t) * pow(profile.depth_scale, depth - 1)
+	return lerpf(profile.rate_start, profile.rate_end, t) * rate_scale
 
 
 func _process(delta: float) -> void:

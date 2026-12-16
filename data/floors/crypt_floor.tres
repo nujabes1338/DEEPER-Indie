@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="FloorData" load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/floor_data.gd" id="1_s"]
+[ext_resource type="Resource" path="res://data/rooms/crypt_vestibule.tres" id="2_r"]
+[ext_resource type="Resource" path="res://data/rooms/reliquary.tres" id="3_r"]
+[ext_resource type="Resource" path="res://data/rooms/warden_lair.tres" id="4_r"]
+[ext_resource type="Resource" path="res://data/rooms/crypt_room.tres" id="5_r"]
+[ext_resource type="Resource" path="res://data/rooms/crypt_hall.tres" id="6_r"]
+[ext_resource type="Resource" path="res://data/rooms/crypt_cell.tres" id="7_r"]
+[ext_resource type="Resource" path="res://data/waves/crypt_wave.tres" id="8_w"]
+[ext_resource type="Resource" path="res://data/waves/boss_wave.tres" id="9_w"]
+[ext_resource type="Resource" path="res://data/bosses/ossuary_warden.tres" id="10_b"]
+[ext_resource type="Resource" path="res://data/items/split.tres" id="11_i"]
+[ext_resource type="Resource" path="res://data/items/homing.tres" id="12_i"]
+[ext_resource type="Resource" path="res://data/items/chain.tres" id="13_i"]
+[ext_resource type="Resource" path="res://data/items/venom.tres" id="14_i"]
+[ext_resource type="Script" path="res://scripts/resources/room_data.gd" id="15_rd"]
+[ext_resource type="Script" path="res://scripts/resources/wave_profile.gd" id="16_wp"]
+[ext_resource type="Script" path="res://scripts/resources/item_data.gd" id="17_id"]
+
+[resource]
+script = ExtResource("1_s")
+display_name = "The Crypt"
+min_rooms = 8
+max_rooms = 12
+grid_size = Vector2i(9, 8)
+branch_chance = 0.5
+start_room = ExtResource("2_r")
+treasure_room = ExtResource("3_r")
+boss_room = ExtResource("4_r")
+combat_rooms = Array[ExtResource("15_rd")]([ExtResource("5_r"), ExtResource("6_r"), ExtResource("7_r")])
+combat_waves = Array[ExtResource("16_wp")]([ExtResource("8_w")])
+boss_wave = ExtResource("9_w")
+boss = ExtResource("10_b")
+hp_scale_per_room = 1.15
+rate_scale_per_room = 1.07
+reward_chance = 0.3
+clear_heal = 0.2
+treasure_items = Array[ExtResource("17_id")]([ExtResource("11_i"), ExtResource("12_i"), ExtResource("13_i"), ExtResource("14_i")])
+transition_time = 0.22

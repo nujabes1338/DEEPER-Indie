@@ -44,6 +44,9 @@ var _shape := PackedFloat32Array()
 var _xp := PackedInt32Array()
 var _id := PackedInt32Array()
 var _color := PackedColorArray()
+## 1 = moved by someone else (the boss controller): no chasing, no
+## separation, not pushed off the player.
+var _driven := PackedByteArray()
 var _next_id: int = 1
 var _dirty: bool = false
 var _max_radius: float = 0.0
@@ -67,6 +70,7 @@ func _ready() -> void:
 	_xp.resize(capacity)
 	_id.resize(capacity)
 	_color.resize(capacity)
+	_driven.resize(capacity)
 	_buf.resize(capacity * STRIDE)
 	_hash = SpatialHash.new(cell_size, grid_cells, grid_cells)
 
@@ -109,10 +113,41 @@ func spawn(data: EnemyData, at: Vector2) -> bool:
 	_xp[i] = data.xp
 	_id[i] = _next_id
 	_color[i] = data.color
+	_driven[i] = 0
 	_next_id += 1
 	_max_radius = maxf(_max_radius, data.radius)
 	count += 1
 	return true
+
+
+## Spawn an enemy that something else moves (a boss). Returns its id
+## (indices shift when the swarm compacts; ids don't). 0 if full.
+func spawn_driven(data: EnemyData, at: Vector2, max_hp: float) -> int:
+	if not spawn(data, at):
+		return 0
+	var i := count - 1
+	_hp[i] = max_hp
+	_driven[i] = 1
+	return _id[i]
+
+
+## Index of the enemy with this id, or -1 (dead and compacted, or never).
+func index_of_id(id: int) -> int:
+	for i in count:
+		if _id[i] == id:
+			return i
+	return -1
+
+
+func set_enemy_position(i: int, p: Vector2) -> void:
+	_pos[i] = p
+
+
+## Kill every living enemy (boss died: its minions crumble). Drops XP.
+func kill_all() -> void:
+	for i in count:
+		if _hp[i] > 0.0:
+			damage(i, _hp[i] + 1.0)
 
 
 func alive_count() -> int:
@@ -263,6 +298,13 @@ func _process(delta: float) -> void:
 				_poison_dps[i] = 0.0
 		var p := _pos[i]
 		var r := _radius[i]
+		if _driven[i] == 1:
+			# Moved by its controller; only deals contact damage here.
+			if _hp[i] > 0.0 and _age[i] > SPAWN_FADE and p.distance_to(ppos) < r + player_radius:
+				contact += _dps[i] * delta
+			if _flash[i] > 0.0:
+				_flash[i] -= delta
+			continue
 		# Chase the player.
 		var to := ppos - p
 		var d := to.length()
@@ -331,6 +373,7 @@ func _compact() -> void:
 				_xp[w] = _xp[r]
 				_id[w] = _id[r]
 				_color[w] = _color[r]
+				_driven[w] = _driven[r]
 			w += 1
 	count = w
 	_dirty = false
@@ -360,7 +403,10 @@ func _upload(ppos: Vector2) -> void:
 		_buf[b + 10] = col.b
 		_buf[b + 11] = col.a
 		_buf[b + 12] = _shape[i]
-		_buf[b + 13] = 1.0 if (_flash[i] > 0.0 or _hp[i] <= 0.0) else 0.0
+		# Driven enemies (bosses) are hit constantly: a softer flash keeps
+		# their silhouette readable.
+		var fl := 0.3 if _driven[i] == 1 else 1.0
+		_buf[b + 13] = fl if (_flash[i] > 0.0 or _hp[i] <= 0.0) else 0.0
 		_buf[b + 14] = 1.0 if _poison_t[i] > 0.0 else 0.0
 		_buf[b + 15] = minf(_age[i] / SPAWN_FADE, 1.0)
 		b += STRIDE

@@ -1,25 +1,23 @@
 class_name ItemDirector
 extends Node
-## Raises item altars: at the wave's item_times while the room is sealed,
-## and one reward altar in the middle when the room is cleared.
+## Raises item altars at the current wave's item_times while the room is
+## sealed. The FloorDirector also asks it for reward and treasure altars.
 
-var profile: WaveProfile
 var spawner: SpawnDirector
 var room: Room
 var player: Player
 var _next: int = 0
 
 
-func setup(p: WaveProfile, s: SpawnDirector, r: Room, pl: Player) -> void:
-	profile = p
+func setup(s: SpawnDirector, r: Room, pl: Player) -> void:
 	spawner = s
 	room = r
 	player = pl
 	Events.room_sealed.connect(func(_d: int) -> void: _next = 0)
-	Events.room_cleared.connect(func(_d: int) -> void: spawn_item(room.bounds().get_center()))
 
 
 func _process(_delta: float) -> void:
+	var profile: WaveProfile = spawner.profile if spawner else null
 	if profile == null or room.state != Room.State.SEALED:
 		return
 	if _next < profile.item_times.size() and spawner.wave_time >= profile.item_times[_next]:
@@ -29,7 +27,8 @@ func _process(_delta: float) -> void:
 
 func spawn_item(at: Vector2, item: ItemData = null) -> ItemPickup:
 	if item == null:
-		if profile.item_pool.is_empty():
+		var profile := spawner.profile
+		if profile == null or profile.item_pool.is_empty():
 			return null
 		item = profile.item_pool.pick_random()
 	var pickup := ItemPickup.new()

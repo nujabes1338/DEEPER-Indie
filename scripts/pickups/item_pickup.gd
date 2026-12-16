@@ -8,6 +8,8 @@ const RISE_TIME := 0.8
 
 var item: ItemData
 var player: Player
+## True once the player took the item (false if the altar was just cleared away).
+var taken: bool = false
 var _t: float = 0.0
 var _label: Label
 
@@ -33,6 +35,7 @@ func _process(delta: float) -> void:
 	if player == null or item == null or _t < RISE_TIME:
 		return
 	if player.global_position.distance_to(global_position) < TOUCH + player.movement.radius:
+		taken = true
 		player.inventory.add_item(item)
 		queue_free()
 
